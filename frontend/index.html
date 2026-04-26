@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+</head>
+<body>
+    <h1>Notes App</h1>
+
+    <input type="text" id="noteInput" placeholder="Enter note">
+    <button onclick="addNote()">Add</button>
+
+    <ul id="notesList"></ul>
+
+    <script>
+        const API = "http://localhost:5000/notes";
+
+        function fetchNotes() {
+            fetch(API)
+            .then(res => res.json())
+            .then(data => {
+                let list = document.getElementById("notesList");
+                list.innerHTML = "";
+                data.forEach(n => {
+                    let li = document.createElement("li");
+                    li.innerText = n;
+                    list.appendChild(li);
+                });
+            });
+        }
+
+        function addNote() {
+            let note = document.getElementById("noteInput").value;
+            fetch(API, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({note})
+            }).then(() => fetchNotes());
+        }
+
+        fetchNotes();
+    </script>
+</body>
+</html>
